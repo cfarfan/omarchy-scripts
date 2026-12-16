@@ -93,6 +93,12 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+if [[ $EUID -eq 0 ]]; then
+  echo "Error: Do not run this script with sudo (it edits files under \$HOME/.config)." >&2
+  echo "Run it as your regular user; it will prompt for sudo only when needed." >&2
+  exit 1
+fi
+
 validate_dpcd_mode() {
   if ! [[ "$DPCD_MODE" =~ ^[0-3]$ ]]; then
     echo "Error: --dpcd-mode must be 0, 1, 2, or 3 (got: '$DPCD_MODE')." >&2

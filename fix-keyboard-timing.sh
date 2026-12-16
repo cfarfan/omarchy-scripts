@@ -75,6 +75,12 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+if [[ $EUID -eq 0 ]]; then
+  echo "Error: Do not run this script with sudo (it edits files under \$HOME/.config)." >&2
+  echo "Run it as your regular user." >&2
+  exit 1
+fi
+
 validate_positive_int() {
   local name="$1" value="$2"
   if ! [[ "$value" =~ ^[1-9][0-9]*$ ]]; then

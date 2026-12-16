@@ -62,6 +62,12 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+if [[ $EUID -eq 0 ]]; then
+  echo "Error: Do not run this script with sudo (it edits files under \$HOME/.config)." >&2
+  echo "Run it as your regular user." >&2
+  exit 1
+fi
+
 strip_managed_block() {
   local file="$1"
   local tmp
