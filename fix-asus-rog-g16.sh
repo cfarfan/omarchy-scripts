@@ -4,8 +4,9 @@
 # What it solves:
 #   1. Fn+F6 (Screenshot) sends SUPER+SHIFT+S (Windows Snipping Tool), which
 #      Omarchy binds to Google Maps by default, instead of taking a screenshot.
-#   2. Fn+F4 (Aura RGB) and Fn+F5 (Fan/Power Profile) emit XF86Launch3 /
-#      XF86Launch4, which are unbound by default in Omarchy.
+#   2. Fn+F4 (Aura RGB), Fn+F5 (Fan/Power Profile), and the ROG key emit
+#      XF86Launch3 / XF86Launch4 / XF86Launch1, which are unbound by default
+#      in Omarchy (and installs rog-control-center for the ROG key).
 #   3. Keyboard RGB stays stuck white because the 0B05:19B6 ITE controller
 #      boots in Windows 11 HID LampArray host-controlled mode until HID feature
 #      reports 0x46/0x36 (AutonomousMode=1) are sent.
@@ -29,6 +30,7 @@ DPCD_MODE="${DPCD_MODE:-3}"
 SKIP_BACKLIGHT=false
 SKIP_AURA_UNLOCK=false
 SKIP_FN_KEYS=false
+SKIP_PACKAGES=false
 REVERT=false
 
 BEGIN_MARKER="-- BEGIN omarchy-scripts: fix-asus-rog-g16"
@@ -47,6 +49,7 @@ Options:
   --skip-backlight     Skip the OLED backlight modprobe fix
   --skip-aura-unlock   Skip the HID LampArray udev rule & helper
   --skip-fn-keys       Skip Hyprland Fn-key bindings
+  --skip-packages      Skip installing rog-control-center
   --revert             Remove changes managed by this script and reload
   -h, --help           Show this help message
 EOF
@@ -68,6 +71,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --skip-fn-keys)
       SKIP_FN_KEYS=true
+      shift
+      ;;
+    --skip-packages)
+      SKIP_PACKAGES=true
       shift
       ;;
     --revert)
@@ -159,7 +166,17 @@ fi
 
 validate_dpcd_mode
 
-# 1. Configure Hyprland Fn-key bindings idempotently.
+# 1. Install rog-control-center for the ROG button if missing.
+if [[ "$SKIP_PACKAGES" == false && "$SKIP_FN_KEYS" == false ]] && ! command -v rog-control-center >/dev/null 2>&1; then
+  echo "Installing rog-control-center..."
+  if command -v omarchy >/dev/null 2>&1; then
+    omarchy pkg add rog-control-center
+  else
+    sudo pacman -S --needed --noconfirm rog-control-center
+  fi
+fi
+
+# 2. Configure Hyprland Fn-key bindings idempotently.
 if [[ "$SKIP_FN_KEYS" == false ]]; then
   mkdir -p "$(dirname "$HYPR_BINDINGS")"
   if [[ -f "$HYPR_BINDINGS" ]]; then
@@ -180,6 +197,7 @@ o.bind("SUPER + CTRL + XF86SelectiveScreenshot", "Extract text (OCR) from screen
 o.bind("XF86Launch3", "Next Aura RGB mode", "asusctl aura effect --next-mode && notify-send -t 2000 'ASUS Aura' \"\$(awk -F': ' '/current_mode:/ {gsub(/,/, \"\", \$2); print \$2}' /etc/asusd/aura_*.ron)\"", { locked = true })
 o.bind("SHIFT + XF86Launch3", "Previous Aura RGB mode", "asusctl aura effect --prev-mode && notify-send -t 2000 'ASUS Aura' \"\$(awk -F': ' '/current_mode:/ {gsub(/,/, \"\", \$2); print \$2}' /etc/asusd/aura_*.ron)\"", { locked = true })
 o.bind("XF86Launch4", "Cycle fan/power profile", "asusctl profile next && notify-send -t 2000 'ASUS Profile' \"\$(asusctl profile get | head -n1)\"", { locked = true })
+o.bind("XF86Launch1", "ROG Control Center", { launch = "rog-control-center", focus = "^rog-control-center\$" })
 $END_MARKER
 EOF
 )"

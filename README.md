@@ -56,7 +56,7 @@ Enables the **US International (`us` / `intl`)** keyboard variant in Hyprland, w
 Fixes ASUS ROG Zephyrus G16 (`GU605` series, Intel Arc + OLED) hardware quirks on Omarchy:
 
 1. **Fn+F6 Screenshot key**: Rebinds `SUPER + SHIFT + S` (sent by the hardware Snipping Tool key, which Omarchy binds to Google Maps by default) and `XF86SelectiveScreenshot` to `omarchy-capture-screenshot`.
-2. **Fn+F4 (Aura RGB) & Fn+F5 (Fan/Power Profile)**: Binds `XF86Launch3` to cycle `asusctl aura` modes and `XF86Launch4` to cycle `asusctl profile`, both with desktop notifications.
+2. **Fn+F4 (Aura RGB), Fn+F5 (Fan/Power Profile), & ROG key**: Binds `XF86Launch3` to cycle `asusctl aura` modes, `XF86Launch4` to cycle `asusctl profile` (both with desktop notifications), and installs + binds `rog-control-center` to the ROG key (`XF86Launch1`).
 3. **Keyboard RGB stuck white (HID LampArray lock)**: Installs a udev rule and helper (`/usr/local/bin/asus-rog-aura-unlock`) that sends HID feature reports `0x46`/`0x36` (`AutonomousMode=1`) to the `0B05:19B6` controller on boot so `asusctl` Aura commands take effect.
 4. **OLED display brightness stuck at 100%**: Installs `/etc/modprobe.d/i915-backlight.conf` with `options i915 enable_dpcd_backlight=3` and rebuilds the initramfs via `omarchy-boot-rebuild` (requires a reboot to take effect).
 
@@ -67,7 +67,7 @@ Fixes ASUS ROG Zephyrus G16 (`GU605` series, Intel Arc + OLED) hardware quirks o
 ./fix-asus-rog-g16.sh
 
 # Apply only Fn-key bindings (no sudo required)
-./fix-asus-rog-g16.sh --skip-backlight --skip-aura-unlock
+./fix-asus-rog-g16.sh --skip-backlight --skip-aura-unlock --skip-packages
 
 # Use a different i915 DPCD backlight mode (e.g. 1 or 2)
 ./fix-asus-rog-g16.sh --dpcd-mode 1
