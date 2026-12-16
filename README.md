@@ -29,3 +29,24 @@ Fixes two common keyboard timing differences when coming from macOS:
 - `~/.config/xkb/rules/evdev`
 - `~/.config/xkb/symbols/custom`
 - `~/.config/hypr/input.lua` (backed up before editing)
+
+### `fix-us-international.sh`
+
+Enables the **US International (`us` / `intl`)** keyboard variant in Hyprland, which `omarchy setup keyboard` does not list. Lets you type Spanish/European accents directly with dead keys (`'` + `a` → `á`, `~` + `n` → `ñ`, `'` + `Space` → `'`).
+
+#### Usage
+
+```bash
+# Enable US International with dead keys (kb_layout="us", kb_variant="intl")
+./fix-us-international.sh
+
+# Use AltGr variant instead (' types normally; Right Alt + a/e/i/o/u/n -> á/é/í/ó/ú/ñ)
+./fix-us-international.sh --variant altgr-intl
+
+# Revert changes
+./fix-us-international.sh --revert
+```
+
+#### Files modified
+
+- `~/.config/hypr/input.lua` (backed up before editing)
