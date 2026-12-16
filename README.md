@@ -2,6 +2,18 @@
 
 Personal setup and fix scripts for [Omarchy](https://omarchy.org/) (Arch Linux + Hyprland).
 
+> **Note:** Run all scripts as your regular user (do **not** prefix with `sudo`). Scripts that touch system files prompt for `sudo` internally only when needed.
+
+## Quick Start
+
+Run the interactive launcher to pick which scripts to apply (or revert):
+
+```bash
+./setup.sh            # Interactive checklist (uses gum)
+./setup.sh --all      # Run all scripts
+./setup.sh --revert   # Interactively revert selected scripts
+```
+
 ## Scripts
 
 ### `fix-keyboard-timing.sh`
@@ -82,3 +94,31 @@ Fixes ASUS ROG Zephyrus G16 (`GU605` series, Intel Arc + OLED) hardware quirks o
 - `/usr/local/bin/asus-rog-aura-unlock`
 - `/etc/udev/rules.d/99-asus-rog-aura-unlock.rules`
 - `/etc/modprobe.d/i915-backlight.conf` (triggers `omarchy-boot-rebuild`)
+
+### `setup-hyprshell.sh`
+
+Installs and configures [hyprshell](https://github.com/h3rmt/hyprshell) (successor to `hyprswitch`) for a Mission Control–style workspace overview and visual `Alt + Tab` window switcher:
+
+- **`Super + Tab`** — Workspace & window overview (replaces Omarchy's default Next workspace)
+- **`Alt + Tab`** — Visual window switcher (replaces Omarchy's default window cycling)
+- **3-finger swipe Up** — Opens the workspace overview (replaces Omarchy's AI console gesture)
+
+#### Usage
+
+```bash
+# Install hyprshell-bin, write config, update Hyprland binds/gestures, enable daemon
+./setup-hyprshell.sh
+
+# Skip AUR install or 3-finger gesture override
+./setup-hyprshell.sh --skip-install --skip-gesture
+
+# Revert changes and disable hyprshell.service
+./setup-hyprshell.sh --revert
+```
+
+#### Files modified
+
+- `~/.config/hyprshell/config.ron` (backed up before editing)
+- `~/.config/hypr/bindings.lua` (backed up before editing)
+- `~/.config/hypr/input.lua` (backed up before editing)
+- Enables user systemd service `hyprshell.service`
