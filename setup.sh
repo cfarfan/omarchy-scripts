@@ -58,7 +58,6 @@ SCRIPTS=(
   "fix-keyboard-timing.sh|Keyboard timing — macOS-like key repeat & instant Caps Lock unlock"
   "fix-us-international.sh|US International layout — dead keys for Spanish/European accents (us/intl)"
   "fix-asus-rog-g16.sh|ASUS ROG Zephyrus G16 — Fn keys, Aura RGB unlock, ROG Control Center & OLED backlight"
-  "setup-hyprshell.sh|Hyprshell — Mission Control overview (Super+Tab, 3-finger Up) & Alt+Tab switcher"
 )
 
 selected_files=()
