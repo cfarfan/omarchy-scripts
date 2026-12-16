@@ -50,3 +50,32 @@ Enables the **US International (`us` / `intl`)** keyboard variant in Hyprland, w
 #### Files modified
 
 - `~/.config/hypr/input.lua` (backed up before editing)
+
+### `fix-asus-rog-g16.sh`
+
+Fixes ASUS ROG Zephyrus G16 (`GU605` series, Intel Arc + OLED) hardware quirks on Omarchy:
+
+1. **Fn+F6 Screenshot key**: Rebinds `SUPER + SHIFT + S` (sent by the hardware Snipping Tool key, which Omarchy binds to Google Maps by default) and `XF86SelectiveScreenshot` to `omarchy-capture-screenshot`.
+2. **Fn+F4 (Aura RGB) & Fn+F5 (Fan/Power Profile)**: Binds `XF86Launch3` to cycle `asusctl aura` modes and `XF86Launch4` to cycle `asusctl profile` with a notification.
+3. **OLED display brightness stuck at 100%**: Installs `/etc/modprobe.d/i915-backlight.conf` with `options i915 enable_dpcd_backlight=3` and rebuilds the initramfs via `omarchy-boot-rebuild` (requires a reboot to take effect).
+
+#### Usage
+
+```bash
+# Apply both Fn-key bindings and OLED backlight fix
+./fix-asus-rog-g16.sh
+
+# Apply only Fn-key bindings (no sudo required)
+./fix-asus-rog-g16.sh --skip-backlight
+
+# Use a different i915 DPCD backlight mode (e.g. 1 or 2)
+./fix-asus-rog-g16.sh --dpcd-mode 1
+
+# Revert changes
+./fix-asus-rog-g16.sh --revert
+```
+
+#### Files modified
+
+- `~/.config/hypr/bindings.lua` (backed up before editing)
+- `/etc/modprobe.d/i915-backlight.conf` (triggers `omarchy-boot-rebuild`)
