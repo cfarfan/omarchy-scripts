@@ -60,6 +60,7 @@ SCRIPTS=(
   "fix-asus-rog-g16.sh|ASUS ROG Zephyrus G16 — Fn keys, Aura RGB unlock, ROG Control Center & OLED backlight"
   "setup-omarchy-spaces.sh|omarchy-spaces — full screen in its own Space, Snap, 4-finger gestures, Mission Control"
   "setup-omarchy-glossy-theme.sh|omarchy-glossy-theme — rounded windows, soft shadows, frosted bar, dock and menus"
+  "setup-whitesur-icons.sh|WhiteSur icons — macOS Big Sur style app icons for GTK apps, the dock and launcher"
 )
 
 selected_files=()

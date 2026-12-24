@@ -172,3 +172,42 @@ with any Omarchy theme:
 - `~/.config/omarchy/shell.toml` (symlink to the module's `shell.toml`; a previous file is kept in
   `~/.local/state/omarchy-scripts/`)
 - The bar and dock backgrounds, through `omarchy bar background` and `omarchy dock background`
+
+### `setup-whitesur-icons.sh`
+
+Sets up the [WhiteSur icon theme](https://github.com/vinceliuice/WhiteSur-icon-theme), macOS Big
+Sur style app icons:
+
+1. **Installs WhiteSur** with its own installer into `~/.local/share/icons`, from a clone in
+   `~/src/WhiteSur-icon-theme` (no root needed). Running it again updates it.
+2. **Uses `WhiteSur-dark`** for GTK apps (`gsettings`) and for the Omarchy shell's dock, launcher
+   and Exposé (`~/.config/qtengine/config.json`).
+3. **Switches Omarchy's icon set to Original**, so apps WhiteSur doesn't cover (Omarchy's own apps,
+   some web apps) keep their own icons instead of flat, theme-tinted ones.
+
+Changing Omarchy themes doesn't reset any of this. Restart open apps to see their new icons.
+
+#### Usage
+
+```bash
+# Set up or update
+./setup-whitesur-icons.sh
+
+# Another accent (purple, pink, red, orange, yellow, green, grey, nord), or the light version
+./setup-whitesur-icons.sh --color purple --light
+
+# Keep Omarchy's icon set for the apps WhiteSur doesn't cover
+./setup-whitesur-icons.sh --keep-icon-set
+
+# Revert: restore the previous icon themes and Omarchy icon set
+./setup-whitesur-icons.sh --revert
+```
+
+#### Files modified
+
+- `~/.local/share/icons/WhiteSur*` (installed theme; remove with
+  `~/src/WhiteSur-icon-theme/install.sh --remove`)
+- `~/src/WhiteSur-icon-theme/` (git clone)
+- `~/.config/qtengine/config.json` (backed up before editing; `theme.iconTheme`)
+- The GTK icon theme (`gsettings`) and Omarchy's icon set (`omarchy icons set`); the previous values
+  are kept in `~/.local/state/omarchy-scripts/`
