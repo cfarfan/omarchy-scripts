@@ -136,3 +136,39 @@ of these comes from its own repo and updates with a rerun:
 - `~/src/hypr-dragevents/` (git clone) and `~/.local/share/hypr-dragevents/dragevents.so`
 - `~/.config/omarchy/hooks/post-update.d/dragevents-rebuild.sh`
 - `~/.local/state/omarchy/workspace-layouts/default.lua` (through `omarchy hyprland workspace layout default`)
+
+### `setup-omarchy-glossy-theme.sh`
+
+Sets up [omarchy-glossy-theme](https://github.com/cfarfan/omarchy-glossy-theme), a look that works
+with any Omarchy theme:
+
+1. **Rounded windows** (12 px, smooth corners), **soft shadows** and a **hairline border** in the
+   theme's colours, from the module cloned into `~/.config/hypr/omarchy-glossy-theme` and loaded
+   from `hyprland.lua` after `hypr.looknfeel`.
+2. **Frosted glass** behind the bar, dock, menus, notifications and the Exposé, full-screen bar and
+   Snap preview overlays. The bar is switched to `glassy` (`omarchy bar background`), and the
+   dock's glassy shelf is turned on (`auto`) if it's off.
+3. **See-through popups**: bar flyouts and plugin popup cards, menus, the launcher,
+   notifications, tooltips and the polkit prompt, through the module's `shell.toml`, linked to
+   `~/.config/omarchy/shell.toml`. An existing file there is moved aside and restored on revert.
+
+#### Usage
+
+```bash
+# Set up or update
+./setup-omarchy-glossy-theme.sh
+
+# Without touching the bar and dock backgrounds
+./setup-omarchy-glossy-theme.sh --keep-bar
+
+# Revert: unload the module, restore shell.toml and the bar and dock backgrounds
+./setup-omarchy-glossy-theme.sh --revert
+```
+
+#### Files modified
+
+- `~/.config/hypr/hyprland.lua` (backed up before editing; managed block)
+- `~/.config/hypr/omarchy-glossy-theme/` (git clone)
+- `~/.config/omarchy/shell.toml` (symlink to the module's `shell.toml`; a previous file is kept in
+  `~/.local/state/omarchy-scripts/`)
+- The bar and dock backgrounds, through `omarchy bar background` and `omarchy dock background`
