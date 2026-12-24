@@ -94,3 +94,45 @@ Fixes ASUS ROG Zephyrus G16 (`GU605` series, Intel Arc + OLED) hardware quirks o
 - `/usr/local/bin/asus-rog-aura-unlock`
 - `/etc/udev/rules.d/99-asus-rog-aura-unlock.rules`
 - `/etc/modprobe.d/i915-backlight.conf` (triggers `omarchy-boot-rebuild`)
+
+### `setup-omarchy-spaces.sh`
+
+Sets up [omarchy-spaces](https://github.com/cfarfan/omarchy-spaces) and its companions, so every one
+of these comes from its own repo and updates with a rerun:
+
+1. **omarchy-spaces** (Hyprland Lua modules), cloned into `~/.config/hypr/omarchy-spaces` and loaded
+   from `hyprland.lua`: full screen in its own Space (`Super + F` and the titlebar's maximize
+   button), Snap (drag to edges and corners, `Super + Ctrl + Alt + arrows`), four-finger gestures
+   (left/right switch Spaces, up opens Mission Control) and three titlebar buttons.
+2. **Shell plugins**, added with `omarchy plugin add` and enabled:
+   [omarchy-expose](https://github.com/cfarfan/omarchy-expose) (Mission Control),
+   [omarchy-fullscreen-bar](https://github.com/cfarfan/omarchy-fullscreen-bar) (title bar on
+   full-screen windows) and [omarchy-snap-preview](https://github.com/cfarfan/omarchy-snap-preview)
+   (Snap preview box).
+3. **[hypr-dragevents](https://github.com/cfarfan/hypr-dragevents)**, built from source into
+   `~/.local/share/hypr-dragevents/`, with a post-update hook that rebuilds it after Hyprland
+   updates. Needs `g++` and `pkg-config` (`base-devel`); without them Snap falls back to watching
+   window movement.
+4. **Floating** as the default workspace layout (`omarchy hyprland workspace layout default`).
+
+#### Usage
+
+```bash
+# Set up or update everything
+./setup-omarchy-spaces.sh
+
+# Without building hypr-dragevents, or without changing the default layout
+./setup-omarchy-spaces.sh --skip-dragevents --keep-layout
+
+# Revert: unload the modules, disable the plugins, remove the hook, restore the layout
+./setup-omarchy-spaces.sh --revert
+```
+
+#### Files modified
+
+- `~/.config/hypr/hyprland.lua` (backed up before editing; managed blocks)
+- `~/.config/hypr/omarchy-spaces/` (git clone)
+- `~/.config/omarchy/plugins/cfarfan.expose`, `cfarfan.fullscreen-bar`, `cfarfan.snap-preview` (git clones)
+- `~/src/hypr-dragevents/` (git clone) and `~/.local/share/hypr-dragevents/dragevents.so`
+- `~/.config/omarchy/hooks/post-update.d/dragevents-rebuild.sh`
+- `~/.local/state/omarchy/workspace-layouts/default.lua` (through `omarchy hyprland workspace layout default`)
